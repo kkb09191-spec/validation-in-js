@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+            text-align: center;
+            background-color: rgb(245, 218, 209);
+        }
+        #result {
+            font-weight: bold;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h2>🎯 Number Check</h2>
+    <p>Enter your number between <b>10</b> and <b>60</b> only.. </p>
+    <input type="number" id="id1" min="10" max="60" required>
+    <button onclick="myFunction()">Check.</button>
+    <p id="result"></p>
+
+    <script>
+        function myFunction() {
+            var inpObj = document.getElementById("id1");
+             var result = document.getElementById("result");
+             
+             if ( !inpObj.checkValidity()){
+                result.innerHTML = "❌" + inpObj.validationMessage;
+                result.style.color = "red";
+             }else{
+                result.innerHTML = "✅ Great!" + inpObj.value + " is valid.";
+                 result.style.color = "green";
+             }
+        }
+    </script>
+</body>
+</html>
